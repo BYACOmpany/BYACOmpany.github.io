@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linx Suite : le patient, le laboratoire et la caisse au même endroit</title>
+<meta name="description" content="Logiciel pour laboratoires et centres de santé, en français et en F CFA. Essai gratuit de 15 jours.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Linx Suite : labo, patient et caisse au même endroit">
+<meta property="og:description" content="En français, en F CFA, depuis un navigateur. Essai gratuit de 15 jours.">
+<meta property="og:url" content="https://byacompany.github.io/linx/">
+<meta property="og:image" content="https://byacompany.github.io/linx/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d12">
+<style>
+:root{--fond:#0a0d12;--carte:#131824;--texte:#f4f5f8;--doux:#a9b0c0;--or:#e7b257;--indigo:#8992e6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fond);color:var(--texte);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.cadre{max-width:1040px;margin:auto;padding:0 20px}
+h1,h2,h3,.marque{font-family:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif;line-height:1.2}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:22px}
+.marque{font-size:1.5rem;font-weight:700;letter-spacing:.08em}
+.marque b{color:var(--or)}
+.hero{padding:80px 0 56px}
+h1{font-size:clamp(2rem,6vw,3.4rem);max-width:17ch}
+h1 span{color:var(--or)}
+p.intro{color:var(--doux);max-width:56ch;margin:20px 0 30px;font-size:1.15rem}
+.bouton{display:inline-block;background:var(--or);color:#15100a;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:600;margin:0 10px 10px 0}
+.bouton.fantome{background:none;color:var(--texte);border:1px solid var(--indigo)}
+section{padding:44px 0}
+h2{font-size:1.8rem;margin-bottom:24px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.carte{background:var(--carte);border-radius:14px;padding:24px;border-top:3px solid var(--indigo)}
+.carte h3{margin-bottom:10px;font-size:1.2rem}
+.carte p,.carte li{color:var(--doux)}
+.carte ul{margin:12px 0 0 18px}
+
+.final{text-align:center;padding:60px 0}
+.final p{color:var(--doux);margin-bottom:24px}
+footer{border-top:1px solid #232a3a;padding:24px 0;color:var(--doux);font-size:.9rem}
+/* Adaptation aux ecrans */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-wrap:break-word}
+section{scroll-margin-top:12px}
+.cadre{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.bouton{min-height:48px;text-align:center}
+header .bouton{margin:0}
+h1,h2{text-wrap:balance}
+.barre{display:none}
+@media (max-width:640px){
+ body{font-size:16px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ header .bouton{padding:11px 16px}
+ .hero{padding:40px 0 20px}
+ .bouton{display:block;margin:0 0 12px}
+ header .bouton{display:inline-block;margin:0}
+ section{padding:28px 0}
+ h2{font-size:1.5rem;margin-bottom:18px}
+ .grille{grid-template-columns:1fr;gap:12px}
+ .carte{padding:20px}
+ .barre{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(10,13,18,.96);border-top:1px solid #232a3a}
+ .barre .bouton{margin:0}
+}
+@media (min-width:900px){
+ #realisation .grille,.etapes-grille{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:1500px){
+ body{font-size:19px}
+ .cadre{max-width:1240px}
+}
+header.cadre{padding-top:max(18px,env(safe-area-inset-top))}
+@media (min-width:700px){.grille:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+</style>
+<style>.prix{font-size:1.7rem;font-weight:700;color:var(--texte)!important;margin:10px 0}</style>
+</head>
+<body>
+<header class="cadre"><div class="marque">LINX <b>SUITE</b></div><a class="bouton fantome" href="#tarifs">Tarifs</a></header>
+<main class="cadre">
+<div class="hero">
+ <h1>Le patient, le laboratoire et la caisse <span>au même endroit</span>.</h1>
+ <p class="intro">Fini les résultats recopiés à la main et les factures perdues. En français, en F CFA, depuis un simple navigateur.</p>
+ <a class="bouton" href="https://linx-suite.onrender.com">Essayer 15 jours gratuitement</a>
+ <a class="bouton fantome" href="https://wa.me/22892351198?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20Linx.">Demander une démonstration</a>
+</div>
+<section>
+ <h2>Ce que cela change chez vous</h2>
+ <div class="grille">
+  <div class="carte"><h3>Moins de recopie</h3><p>Le résultat saisi une fois suit le patient jusqu'au compte rendu.</p></div>
+  <div class="carte"><h3>Une caisse maîtrisée</h3><p>Ce qui est encaissé, ce qui reste dû, et qui a fait chaque opération.</p></div>
+  <div class="carte"><h3>Pas tout sur un seul PC</h3><p>Le service est en ligne et sauvegardé. Une connexion Internet est nécessaire.</p></div>
+ </div>
+</section>
+<section id="realisation">
+ <h2>Quatre modules, à la carte</h2>
+ <div class="grille">
+  <div class="carte"><h3>Linx-Lab</h3><p>Prélèvement, saisie, validation et comptes rendus.</p></div>
+  <div class="carte"><h3>Linx-Med</h3><p>Rendez-vous, consultation, prescription et soins.</p></div>
+  <div class="carte"><h3>Linx-Bill</h3><p>Guichet, factures, reçus et caisse.</p></div>
+  <div class="carte"><h3>Linx-SGHI</h3><p>Pharmacie, stock par lot, péremptions et magasin.</p></div>
+ </div>
+</section>
+<section id="tarifs">
+ <h2>Choisissez votre point de départ</h2>
+ <div class="grille">
+  <div class="carte"><h3>Express Lab</h3><p class="prix">5 000 F CFA<small> / mois</small></p><p>Éditer vos comptes rendus en PDF. Jusqu'à 3 utilisateurs. Aucun dossier conservé.</p></div>
+  <div class="carte"><h3>Essentiel Lab + Bill</h3><p class="prix">21 900 F CFA<small> / mois</small></p><p>Le cœur du laboratoire et de la caisse. Jusqu'à 5 utilisateurs par module.</p></div>
+  <div class="carte"><h3>Complet Lab + Bill</h3><p class="prix">41 900 F CFA<small> / mois</small></p><p>Toutes les options des deux modules. Jusqu'à 25 utilisateurs par module.</p></div>
+ </div>
+ <p style="margin-top:20px"><a class="bouton fantome" href="https://linx-suite.onrender.com/tarifs">Voir tous les tarifs</a></p>
+</section>
+<section class="final" id="contact">
+ <h2>Voyez-le avec vos propres cas.</h2>
+ <p>Une démonstration courte, avec vos mots et vos analyses.</p>
+ <a class="bouton" href="https://wa.me/22892351198?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20Linx.">WhatsApp : +228 92 35 11 98</a>
+ <a class="bouton fantome" href="mailto:byaco.linx.suite@gmail.com">byaco.linx.suite@gmail.com</a>
+</section>
+</main>
+<footer><div class="cadre">Linx Suite, un produit <a style="color:inherit" href="https://byacompany.github.io/byaco/">BYACO</a></div></footer>
+<div class="barre"><a class="bouton" href="https://wa.me/22892351198?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20Linx.">Demander une démo sur WhatsApp</a></div>
+</body>
+</html>
