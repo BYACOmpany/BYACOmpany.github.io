@@ -147,7 +147,10 @@
   retryDirect.addEventListener("click", (e) => {
     e.preventDefault();
     redirigerVers(cible);
-  });
+  });
+  // APERÇU (18/12/2026) : `?apercu=1` garde l'écran affiché, sans interroger le serveur ni rediriger. Sert à voir la page de
+  // veille alors que le serveur est réveillé (elle ne s'affiche normalement que le temps qu'il se réveille).
+  if (/[?&]apercu(=|&|$)/.test(location.search)) { return; }
 
   attendreReveil();
 })();
