@@ -105,3 +105,16 @@ body{
 #linx-loader .lx-logo .go{animation:lxGoutte .8s .5s cubic-bezier(.2,1.5,.4,1) backwards,lxBat 3.6s 1.6s infinite}
 @media(max-width:520px){#linx-loader .lx-horloge{flex-direction:column;gap:10px;text-align:center}#linx-loader .lx-d{border-left:0;border-top:2px solid #ffb23e;padding:8px 0 0;text-align:center}#linx-loader .status .name{font-size:32px}#linx-loader .lx-halo{transform:scale(.85)}}
 @media(prefers-reduced-motion:reduce){#linx-loader .lx-halo::before,#linx-loader .lx-halo::after,#linx-loader .lx-logo *{animation:none!important}}
+/* PAGE D'ATTENTE REFAITE (18/12/2026) : phrases qui défilent, bouton d'ouverture, texte de présentation lisible par les moteurs de recherche. */
+#linx-loader .tip{min-height:1.4em;max-width:340px;text-align:center;color:#c9c5f5;font-size:14px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+#linx-loader .tip.on{opacity:1;transform:none}
+#linx-loader .progress{width:260px;height:6px}
+#linx-loader .progress-bar{position:relative;overflow:hidden;transition:width 2.4s cubic-bezier(.2,.7,.2,1)}
+#linx-loader .progress-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:lxBrille 1.8s ease-in-out infinite}
+@keyframes lxBrille{to{transform:translateX(100%)}}
+#linx-loader .ouvrir{display:inline-block;margin-top:6px;padding:14px 28px;border-radius:14px;font-weight:800;text-decoration:none;color:#1b1035;background:linear-gradient(135deg,#ffd166,#f08c1f);box-shadow:0 10px 30px rgba(240,140,31,.5);animation:lxApparait .5s ease both}
+#linx-loader .ouvrir[hidden]{display:none}
+@keyframes lxApparait{from{opacity:0;transform:translateY(10px) scale(.96)}}
+#linx-loader .apropos{max-width:430px;text-align:center;color:#a9a6d6;font-size:12.5px;line-height:1.5;margin:10px 16px 0}
+#linx-loader .apropos strong{color:#fff}#linx-loader .apropos a{color:#ffc25c}
+@media (prefers-reduced-motion:reduce){#linx-loader .progress-bar::after{animation:none}#linx-loader .tip{transition:none}}

@@ -60,12 +60,27 @@
   const retryLink = document.getElementById("linx-loader-retry-link");
   const retryDirect = document.getElementById("linx-loader-retry-direct");
 
+  // PAGE D'ATTENTE REFAITE (18/12/2026, demande d'Achille : ne plus parler de « réveil », rendre l'attente agréable). Des
+  // étapes qui racontent une préparation, pas une panne ; et de courtes phrases sur ce que fait la suite, qui défilent.
   const ETAPES = [
-    [0,  "Réveil du serveur"],
-    [8,  "Connexion à la base de données"],
-    [25, "Ça peut prendre jusqu'à une minute"],
-    [45, "Toujours en cours, merci de patienter"],
+    [0,  "Préparation de votre espace"],
+    [8,  "Chargement de vos données"],
+    [25, "Dernières vérifications"],
+    [45, "Presque prêt, merci de votre patience"],
   ];
+  const ASTUCES = [
+    "Un seul dossier patient pour le laboratoire, la caisse et la pharmacie.",
+    "Saisissez le patient une fois : tout le reste suit.",
+    "Les résultats sont relus et signés avant d'être remis.",
+    "Scannez un code avec votre téléphone, il s'ouvre sur le poste.",
+    "Vos documents sont aussi dans votre espace patient.",
+    "En français, en F CFA, depuis un navigateur.",
+  ];
+  // Un visiteur qui vient pour la première fois (et les moteurs de recherche) voit la page et un bouton ; ceux qui sont déjà
+  // venus, ou qui arrivent avec ?ouvrir=1, sont envoyés tout seuls dès que c'est prêt.
+  function dejaVenu() { try { return localStorage.getItem("linx_connu") === "1"; } catch (e) { return false; } }
+  function memoriserVenue() { try { localStorage.setItem("linx_connu", "1"); } catch (e) {} }
+  const ouverture_auto = dejaVenu() || /[?&]ouvrir=1(&|$)/.test(location.search);
   const PROGRES = [10, 35, 60, 80, 92];
 
   let annule = false;
@@ -81,7 +96,7 @@
     }
     const i = Math.min(Math.floor(secondesEcoulees / 4), PROGRES.length - 1);
     bar.style.width = PROGRES[i] + "%";
-    if (etapeServeur) msg.textContent = etapeServeur;
+    if (etapeServeur && !/r[ée]veil/i.test(etapeServeur)) msg.textContent = etapeServeur;
   }
 
   function redirigerVers(url) {
@@ -123,18 +138,27 @@
 
       if (secondes > LIMITE_SECONDES) {
         retry.style.display = "block";
-        msg.textContent = "Le serveur met plus de temps que d'habitude";
+        msg.textContent = "Cela prend un peu plus de temps que d'habitude";
         return;
       }
 
       if (await verifierUneFois() || (etapeServeur && secondes > ATTENTE_CHAINE_MAX)) {
         bar.style.width = "100%";
-        msg.textContent = "Serveur prêt — redirection";
-        setTimeout(() => redirigerVers(cible), 400);
+        msg.textContent = "Votre espace est prêt";
+        const ouvrir = document.getElementById("linx-loader-ouvrir");
+        if (ouverture_auto || !ouvrir) {
+          memoriserVenue();
+          setTimeout(() => redirigerVers(cible), 700);
+        } else {
+          ouvrir.hidden = false;
+          ouvrir.addEventListener("click", memoriserVenue);
+        }
         return;
       }
 
-      await new Promise(r => setTimeout(r, 2500));
+      // Sondages espacés (18/12/2026) : un appel toutes les 2,5 s, sans fin, ressemble à un robot et peut déclencher le contrôle
+      // « vérifiez que vous êtes humain » de l'hébergeur. 3 s au début, puis de plus en plus lent, jusqu'à 8 s.
+      await new Promise(r => setTimeout(r, secondes < 15 ? 3000 : secondes < 45 ? 5000 : 8000));
     }
   }
 
@@ -146,8 +170,17 @@
   });
   retryDirect.addEventListener("click", (e) => {
     e.preventDefault();
+    memoriserVenue();
     redirigerVers(cible);
-  });
+  });
+  // Phrases qui défilent sous la barre : l'attente raconte ce que fait la suite.
+  const elAstuce = document.getElementById("linx-loader-tip");
+  if (elAstuce) {
+    let k = Math.floor(Math.random() * ASTUCES.length);
+    const montrer = () => { elAstuce.classList.remove("on"); setTimeout(() => { elAstuce.textContent = ASTUCES[k++ % ASTUCES.length]; elAstuce.classList.add("on"); }, 350); };
+    montrer(); setInterval(montrer, 4500);
+  }
+
   // APERÇU (18/12/2026) : `?apercu=1` garde l'écran affiché, sans interroger le serveur ni rediriger. Sert à voir la page de
   // veille alors que le serveur est réveillé (elle ne s'affiche normalement que le temps qu'il se réveille).
   if (/[?&]apercu(=|&|$)/.test(location.search)) { return; }

@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Linx BILL · Réveil du serveur</title>
+<title>Linx Bill : Logiciel de facturation et de caisse pour centres de santé</title>
+<meta name="description" content="Linx Bill : accueil, facturation et caisse pour centres de santé. Guichet, reçus, sessions de caisse, tiers payants et espace patient.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://byacompany.github.io/bill/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Linx Suite">
+<meta property="og:title" content="Linx Bill : Logiciel de facturation et de caisse pour centres de santé"><meta property="og:description" content="Linx Bill : accueil, facturation et caisse pour centres de santé. Guichet, reçus, sessions de caisse, tiers payants et espace patient."><meta property="og:url" content="https://byacompany.github.io/bill/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Linx Bill : Logiciel de facturation et de caisse pour centres de santé"><meta name="twitter:description" content="Linx Bill : accueil, facturation et caisse pour centres de santé. Guichet, reçus, sessions de caisse, tiers payants et espace patient.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Linx Bill", "description": "Linx Bill : accueil, facturation et caisse pour centres de santé. Guichet, reçus, sessions de caisse, tiers payants et espace patient.", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": "fr", "url": "https://byacompany.github.io/bill/", "publisher": {"@type": "Organization", "name": "BYACompany", "url": "https://byacompany.github.io/"}}</script>
 <!--
   Page courte de réveil pour Linx BILL — Accueil, Facturation & Caisse.
   Générée depuis _generer_pages_par_app.py (LINX-Blueprint) ; logique et
@@ -37,14 +44,17 @@
     <div class="status">
       <div class="name">Linx · BILL</div>
       <div class="sous-titre">Accueil, Facturation & Caisse</div>
-      <div class="msg" id="linx-loader-msg">Réveil du serveur</div>
+      <div class="msg" id="linx-loader-msg">Préparation de votre espace</div>
     </div>
     <div class="progress"><div class="progress-bar" id="linx-loader-bar"></div></div>
     <div class="retry" id="linx-loader-retry">
-      Ça prend plus longtemps que prévu.
+      Votre espace arrive, un peu plus lentement que d'habitude.
       <a href="#" id="linx-loader-retry-link">Réessayer</a>
       ou <a href="#" id="linx-loader-retry-direct">continuer directement</a>.
     </div>
+    <div class="tip" id="linx-loader-tip" aria-live="off"></div>
+    <a class="ouvrir" id="linx-loader-ouvrir" href="https://linx-bill.onrender.com/" hidden>Ouvrir Linx Bill</a>
+    <p class="apropos"><strong>Linx Bill</strong> : accueil, facturation et caisse pour centres de santé. Guichet, reçus, sessions de caisse, tiers payants et espace patient. <a href="../">Toute la suite Linx</a></p>
   </div>
 
   <script>window.LINX_CIBLE = "https://linx-bill.onrender.com/";</script>

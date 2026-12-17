@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /superadmin/
+
+Sitemap: https://byacompany.github.io/sitemap.xml

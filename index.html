@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Linx · Réveil du serveur</title>
+<title>Linx Suite : laboratoire, caisse, consultation et pharmacie</title>
+<meta name="description" content="Linx Suite : laboratoire, caisse, consultation et pharmacie sur un seul dossier patient. Linx Lab, Linx Bill, Linx Med et Linx SGHI, en français et en F CFA.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://byacompany.github.io/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Linx Suite">
+<meta property="og:title" content="Linx Suite : laboratoire, caisse, consultation et pharmacie"><meta property="og:description" content="Linx Suite : laboratoire, caisse, consultation et pharmacie sur un seul dossier patient. Linx Lab, Linx Bill, Linx Med et Linx SGHI, en français et en F CFA."><meta property="og:url" content="https://byacompany.github.io/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Linx Suite"><meta name="twitter:description" content="Linx Suite : laboratoire, caisse, consultation et pharmacie sur un seul dossier patient. Linx Lab, Linx Bill, Linx Med et Linx SGHI, en français et en F CFA.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Linx Suite", "description": "Linx Suite : laboratoire, caisse, consultation et pharmacie sur un seul dossier patient. Linx Lab, Linx Bill, Linx Med et Linx SGHI, en français et en F CFA.", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": "fr", "url": "https://byacompany.github.io/", "publisher": {"@type": "Organization", "name": "BYACompany", "url": "https://byacompany.github.io/"}}</script>
 <!--
   Écran d'attente pour le réveil d'un service Render gratuit.
 
@@ -42,14 +49,17 @@
     </svg>
     <div class="status">
       <div class="name">Linx</div>
-      <div class="msg" id="linx-loader-msg">Réveil du serveur</div>
+      <div class="msg" id="linx-loader-msg">Préparation de votre espace</div>
     </div>
     <div class="progress"><div class="progress-bar" id="linx-loader-bar"></div></div>
     <div class="retry" id="linx-loader-retry">
-      Ça prend plus longtemps que prévu.
+      Votre espace arrive, un peu plus lentement que d'habitude.
       <a href="#" id="linx-loader-retry-link">Réessayer</a>
       ou <a href="#" id="linx-loader-retry-direct">continuer directement</a>.
     </div>
+    <div class="tip" id="linx-loader-tip" aria-live="off"></div>
+    <a class="ouvrir" id="linx-loader-ouvrir" href="https://linx-lab.onrender.com/" hidden>Ouvrir Linx Lab</a>
+    <p class="apropos"><strong>Linx Suite</strong> : laboratoire, caisse, consultation et pharmacie sur un seul dossier patient. <a href="lab/">Linx Lab</a> · <a href="bill/">Linx Bill</a> · <a href="med/">Linx Med</a> · <a href="sghi/">Linx SGHI</a> · <a href="suite/">Site officiel</a></p>
   </div>
 
   <script src="assets/reveil.js"></script>
