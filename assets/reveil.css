@@ -79,3 +79,29 @@ body{
 @media (prefers-reduced-motion: reduce){
   #linx-loader .ring, #linx-loader .lens, #linx-loader .link, #linx-loader .node{ animation:none !important; }
 }
+
+/* ÉCRAN DE VEILLE VALIDÉ (17/12/2026) : fond profond, logo à halo tournant, date et heure. */
+#linx-loader{background:radial-gradient(600px 600px at 50% 40%,#35249c,#0b0728 72%)!important}
+#linx-loader .lx-halo{position:relative;width:240px;height:210px;display:grid;place-items:center}
+#linx-loader .lx-halo::before,#linx-loader .lx-halo::after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;border:3px solid transparent;border-top-color:#ffb23e;border-bottom-color:#5769dc;animation:lxTourne 3s linear infinite}
+#linx-loader .lx-halo::after{width:260px;height:260px;opacity:.45;animation-duration:5s;animation-direction:reverse}
+#linx-loader .lx-logo{width:150px;height:auto;overflow:visible;filter:drop-shadow(0 0 28px rgba(255,178,62,.5))}
+#linx-loader .lx-logo .go,#linx-loader .lx-logo .ag,#linx-loader .lx-logo .ad{transform-box:view-box;transform-origin:503px 365px}
+#linx-loader .status .name{font-size:40px;font-weight:700}
+#linx-loader .lx-horloge{display:inline-flex;align-items:center;gap:22px;padding:14px 28px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,194,92,.3);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+#linx-loader .lx-h{font-size:46px;font-weight:200;line-height:1;font-variant-numeric:tabular-nums;display:flex;align-items:flex-start;gap:5px}
+#linx-loader .lx-h small{font-size:14px;color:#ffb23e;font-weight:600;margin-top:4px}
+#linx-loader .lx-d{border-left:2px solid #ffb23e;padding-left:22px;display:flex;flex-direction:column;text-align:left}
+#linx-loader .lx-d b{font-size:20px;text-transform:capitalize}#linx-loader .lx-d span{color:#c9c5f5;font-size:14px}
+@keyframes lxTourne{to{transform:rotate(360deg)}}
+@keyframes lxEntreG{from{transform:translateX(-190px) rotate(-25deg);opacity:0}}
+@keyframes lxEntreD{from{transform:translateX(190px) rotate(25deg);opacity:0}}
+@keyframes lxGoutte{from{transform:translateY(-260px) scale(.3);opacity:0}}
+@keyframes lxRespG{0%,100%{transform:none}50%{transform:translateX(-22px)}}
+@keyframes lxRespD{0%,100%{transform:none}50%{transform:translateX(22px)}}
+@keyframes lxBat{0%,70%,100%{transform:none}78%{transform:scale(1.13)}86%{transform:scale(.97)}92%{transform:scale(1.05)}}
+#linx-loader .lx-logo .ag{animation:lxEntreG .9s cubic-bezier(.2,1.4,.4,1) backwards,lxRespG 3.6s 1.2s ease-in-out infinite}
+#linx-loader .lx-logo .ad{animation:lxEntreD .9s cubic-bezier(.2,1.4,.4,1) backwards,lxRespD 3.6s 1.2s ease-in-out infinite}
+#linx-loader .lx-logo .go{animation:lxGoutte .8s .5s cubic-bezier(.2,1.5,.4,1) backwards,lxBat 3.6s 1.6s infinite}
+@media(max-width:520px){#linx-loader .lx-horloge{flex-direction:column;gap:10px;text-align:center}#linx-loader .lx-d{border-left:0;border-top:2px solid #ffb23e;padding:8px 0 0;text-align:center}#linx-loader .status .name{font-size:32px}#linx-loader .lx-halo{transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){#linx-loader .lx-halo::before,#linx-loader .lx-halo::after,#linx-loader .lx-logo *{animation:none!important}}
